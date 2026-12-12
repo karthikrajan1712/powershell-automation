@@ -33,6 +33,8 @@ try {
     $uptime = (Get-Date) - $os.LastBootUpTime
     $freeMemGB = [math]::Round($os.FreePhysicalMemory / 1MB, 2)
     $totalMemGB = [math]::Round($os.TotalVisibleMemorySize / 1MB, 2)
+    # Gather CPU details
+    $cpuLoad = [math]::Round((Get-Counter '\Processor(_Total)\% Processor Time' -SampleInterval 1 -MaxSamples 2 -ErrorAction Stop).CounterSamples[-1].CookedValue, 1)
 
     # Gather Disk details
     $disk = Get-CimInstance -ClassName Win32_LogicalDisk -Filter "DeviceID='$($DriveLetter.ToUpper()):'" -ErrorAction Stop
@@ -45,6 +47,7 @@ try {
     # Output structured result
     [PSCustomObject]@{
         ComputerName   = $env:COMPUTERNAME
+        CpuLoadPercent = "$cpuLoad %"
         OSVersion      = $os.Caption
         UptimeDays     = [math]::Round($uptime.TotalDays, 1)
         MemoryFreeGB   = "$freeMemGB / $totalMemGB GB"
