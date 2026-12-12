@@ -26,6 +26,7 @@ param (
     [string]$DriveLetter = 'C'
 )
 
+
 try {
     # Gather OS and Memory details
     $os = Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop
